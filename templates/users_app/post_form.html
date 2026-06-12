@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Share Something — Tradexa{% endblock %}
+
+{% block content %}
+<div class="form-page-container">
+  <div class="form-card animate-fade-in">
+    
+    <div class="form-card-header">
+      <h1 class="form-card-heading">Share Something</h1>
+      <p class="form-card-subheading">Compose a short post. It will be stored securely in our primary database partition.</p>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="id_text" class="form-label">Post Content</label>
+        {{ form.text }}
+        {% if form.text.errors %}
+          <span class="invalid-feedback">{{ form.text.errors.0 }}</span>
+        {% endif %}
+        <div class="form-help-text">
+          Keep it between 10 and 500 characters.
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="{% url 'post_list' %}" class="btn-secondary">Cancel</a>
+        <button type="submit" class="btn-primary">Post It &rarr;</button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Post Feed — Tradexa{% endblock %}
+
+{% block content %}
+<div class="feed-header-section">
+  <div>
+    <h1 class="page-heading">Post Feed</h1>
+    <p class="page-subheading">See what other developers are saying in the community.</p>
+  </div>
+  <a href="{% url 'create_post' %}" class="btn-primary">
+    <span class="btn-icon">+</span> Share Something
+  </a>
+</div>
+
+<div class="feed-layout">
+  {% if posts %}
+    <div class="posts-list">
+      {% for post in posts %}
+        <div class="post-card">
+          <div class="post-card-header">
+            <div class="user-avatar">
+              {{ post.user.first_name|first|upper }}{{ post.user.last_name|first|upper }}
+            </div>
+            <div class="post-meta-details">
+              <span class="post-author-name">{{ post.user.first_name }} {{ post.user.last_name }}</span>
+              <span class="post-author-username">@{{ post.user.username }}</span>
+            </div>
+            <span class="post-timestamp" title="{{ post.created_at }}">{{ post.created_at|timesince }} ago</span>
+          </div>
+          <div class="post-card-body">
+            <p class="post-text-content">{{ post.text }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+      <div class="pagination-container">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">&laquo; Previous</a>
+        {% endif %}
+        
+        <span class="pagination-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next &raquo;</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="empty-state-card">
+      <div class="empty-state-icon">💬</div>
+      <h3 class="empty-state-heading">No posts yet</h3>
+      <p class="empty-state-text">Be the first to publish a post to the primary SQLite database!</p>
+      <a href="{% url 'create_post' %}" class="btn-primary">Write a Post</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

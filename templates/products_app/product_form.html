@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Add Product — Tradexa{% endblock %}
+
+{% block content %}
+<div class="detail-page-container">
+  <a href="{% url 'dashboard' %}" class="back-catalog-link">&larr; Back to Dashboard</a>
+
+  <div class="product-form-grid" style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1.5rem; max-width: 1100px; margin-left: auto; margin-right: auto;">
+    
+    <!-- === PRODUCT FORM CARD === -->
+    <div class="detail-card animate-fade-in" style="margin: 0;">
+      <div class="detail-card-header">
+        <div class="detail-icon-circle">🛍️</div>
+        <div>
+          <span class="detail-meta-label">Admin Action</span>
+          <h1 class="detail-heading">Add Product to DB</h1>
+        </div>
+      </div>
+
+      <div class="detail-card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <!-- Product Name -->
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="id_name" class="form-label">Product Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}
+              <span class="invalid-feedback" style="display: block; margin-top: 0.25rem;">{{ form.name.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Product Weight -->
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label for="id_weight" class="form-label">Weight (kg)</label>
+            {{ form.weight }}
+            {% if form.weight.errors %}
+              <span class="invalid-feedback" style="display: block; margin-top: 0.25rem;">{{ form.weight.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Product Price -->
+          <div class="form-group" style="margin-bottom: 1.75rem;">
+            <label for="id_price" class="form-label">Price ($)</label>
+            {{ form.price }}
+            {% if form.price.errors %}
+              <span class="invalid-feedback" style="display: block; margin-top: 0.25rem;">{{ form.price.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn-primary w-full">Save Product &rarr;</button>
+        </form>
+      </div>
+
+      <div class="detail-card-footer">
+        <span class="db-storage-indicator">Stored physically inside SQLite partition: <code>products.sqlite3</code></span>
+      </div>
+    </div>
+
+    <!-- === ADMIN QUICK ACTIONS SIDEBAR === -->
+    <div class="detail-card animate-fade-in" style="margin: 0; display: flex; flex-direction: column; height: fit-content; border: 1.5px solid rgba(243, 114, 44, 0.2);">
+      <div class="detail-card-header" style="border-bottom: 1px solid var(--color-border-light); padding-bottom: 1rem; margin-bottom: 1rem;">
+        <div class="detail-icon-circle" style="background: rgba(243, 114, 44, 0.1); color: var(--color-orange-primary);">🛡️</div>
+        <div>
+          <span class="detail-meta-label">Privileged Access</span>
+          <h2 style="font-family: 'Sora', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--color-text-title); margin: 0;">Admin Options</h2>
+        </div>
+      </div>
+      
+      <div class="detail-card-body" style="padding: 0;">
+        <p style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 1.25rem;">
+          Quick navigation to manage all database partitions and records:
+        </p>
+        
+        <div class="admin-links-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+          <a href="/admin/users_app/user/" target="_blank" class="btn-secondary" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 0.75rem; justify-content: flex-start; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 500; font-size: 0.875rem; text-decoration: none;">
+            <span>👤</span> Manage Users & Roles
+          </a>
+          <a href="/admin/users_app/post/" target="_blank" class="btn-secondary" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 0.75rem; justify-content: flex-start; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 500; font-size: 0.875rem; text-decoration: none;">
+            <span>📝</span> Manage User Posts
+          </a>
+          <a href="/admin/auth/group/" target="_blank" class="btn-secondary" style="width: 100%; text-align: left; display: flex; align-items: center; gap: 0.75rem; justify-content: flex-start; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 500; font-size: 0.875rem; text-decoration: none;">
+            <span>👥</span> Manage Groups & Perms
+          </a>
+          <a href="/admin/" target="_blank" class="btn-primary w-full" style="display: flex; align-items: center; gap: 0.75rem; justify-content: center; padding: 0.75rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; text-decoration: none; margin-top: 0.75rem;">
+            <span>⚡</span> Django Admin Portal
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  @media (max-width: 768px) {
+    .product-form-grid {
+      grid-template-columns: 1fr !important;
+      gap: 1.5rem !important;
+    }
+  }
+</style>
+{% endblock %}

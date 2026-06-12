@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Product Catalog — Tradexa{% endblock %}
+
+{% block content %}
+<div class="catalog-header-section">
+  <div>
+    <h1 class="page-heading">Product Catalog</h1>
+    <p class="page-subheading">Domain-isolated inventory records retrieved dynamically from the secondary SQLite database partition.</p>
+  </div>
+  <div class="catalog-header-actions" style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+    <div class="database-badge">
+      <span class="badge-icon">💾</span> database: products_db
+    </div>
+    <a href="{% url 'product_create' %}" 
+       class="btn-primary add-product-trigger" 
+       data-is-admin="{% if user.is_authenticated and user.is_staff %}true{% else %}false{% endif %}">Add Product</a>
+  </div>
+</div>
+
+<div class="catalog-layout">
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="product-card">
+          <div class="product-card-body">
+            <div class="product-icon">📦</div>
+            <h3 class="product-name">{{ product.name }}</h3>
+            
+            <div class="product-specs">
+              <span class="spec-label">Weight:</span>
+              <span class="spec-value">{{ product.weight }} kg</span>
+            </div>
+ 
+            <div class="product-price-row">
+              <span class="product-price-badge">${{ product.price }}</span>
+              <a href="{% url 'product_detail' product.pk %}" class="btn-detail-link">Details &rarr;</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+      <div class="pagination-container">
+        {% if page_obj.has_previous %}
+          <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">&laquo; Previous</a>
+        {% endif %}
+        
+        <span class="pagination-info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        
+        {% if page_obj.has_next %}
+          <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next &raquo;</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+  {% else %}
+    <div class="empty-state-card alt-bg">
+      <div class="empty-state-icon">🛍️</div>
+      <h3 class="empty-state-heading">No products registered</h3>
+      <p class="empty-state-text">Use the Django admin panel to add products into the products_db database connection.</p>
+      <a href="{% url 'product_create' %}" 
+         class="btn-primary add-product-trigger" 
+         data-is-admin="{% if user.is_authenticated and user.is_staff %}true{% else %}false{% endif %}">Add Product to DB</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

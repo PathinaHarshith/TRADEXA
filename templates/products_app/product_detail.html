@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Product Details{% endblock %}
+
+{% block content %}
+<div class="detail-page-container">
+  <a href="{% url 'product_list' %}" class="back-catalog-link">&larr; Back to Catalog</a>
+
+  <div class="detail-card animate-fade-in">
+    <div class="detail-card-header">
+      <div class="detail-icon-circle">📦</div>
+      <div>
+        <span class="detail-meta-label">Domain Isolated Product</span>
+        <h1 class="detail-heading">{{ product.name }}</h1>
+      </div>
+    </div>
+
+    <div class="detail-card-body">
+      <div class="detail-spec-grid">
+        <div class="detail-spec-item">
+          <span class="detail-spec-title">Unit Weight</span>
+          <span class="detail-spec-value">{{ product.weight }} kg</span>
+        </div>
+        
+        <div class="detail-spec-item">
+          <span class="detail-spec-title">Commercial Price</span>
+          <span class="detail-spec-value price-text">${{ product.price }}</span>
+        </div>
+
+        <div class="detail-spec-item">
+          <span class="detail-spec-title">Added At (UTC)</span>
+          <span class="detail-spec-value">{{ product.created_at|date:"M d, Y H:i" }}</span>
+        </div>
+
+        <div class="detail-spec-item">
+          <span class="detail-spec-title">Last Updated (UTC)</span>
+          <span class="detail-spec-value">{{ product.updated_at|date:"M d, Y H:i" }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-card-footer">
+      <span class="db-storage-indicator">Stored physically inside SQLite partition: <code>products.sqlite3</code></span>
+    </div>
+  </div>
+</div>
+{% endblock %}

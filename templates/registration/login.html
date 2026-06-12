@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In — Tradexa{% endblock %}
+
+{% block content %}
+<div class="auth-page-container">
+  <div class="auth-card">
+    
+    <!-- Left Panel (Branding) -->
+    <div class="auth-card-left">
+      <div class="left-panel-decor"></div>
+      <div class="left-panel-content">
+        <!-- Logo centered in left panel at h-14 height (approx. 56px) -->
+        <img src="{% static 'images/logo-white.png' %}" alt="Tradexa Logo" class="logo-login-panel">
+        <h2 class="left-panel-heading">Connect & Build</h2>
+        <p class="left-panel-text">Scale your Django deployments with domain-segregated database partitions and logical referential integrity.</p>
+      </div>
+    </div>
+
+    <!-- Right Panel (Form) -->
+    <div class="auth-card-right">
+      <div class="form-header">
+        <h1 class="form-heading">Welcome Back</h1>
+        <p class="form-subheading">Sign in to manage your posts and catalog.</p>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- Username field -->
+        <div class="form-group">
+          <label for="id_username" class="form-label">Username</label>
+          <input type="text" name="username" id="id_username" class="form-control {% if form.username.errors %}is-invalid{% endif %}" placeholder="Enter your username" required autocomplete="username" value="{{ form.username.value|default:'' }}">
+          {% if form.username.errors %}
+            <span class="invalid-feedback">{{ form.username.errors.0 }}</span>
+          {% endif %}
+        </div>
+
+        <!-- Password field -->
+        <div class="form-group">
+          <label for="id_password" class="form-label">Password</label>
+          <input type="password" name="password" id="id_password" class="form-control {% if form.password.errors %}is-invalid{% endif %}" placeholder="Enter your password" required autocomplete="current-password">
+          {% if form.password.errors %}
+            <span class="invalid-feedback">{{ form.password.errors.0 }}</span>
+          {% endif %}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="form-non-field-errors">
+            {{ form.non_field_errors.0 }}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary auth-submit-btn">Sign In &rarr;</button>
+      </form>
+
+      <div class="form-footer">
+        <p>Don't have an account? <a href="{% url 'register' %}" class="auth-link">Register here</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

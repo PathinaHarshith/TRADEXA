@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Tradexa Technologies{% endblock %}</title>
+
+  <!-- Google Fonts: Inter & Sora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom Tradexa Styling -->
+  <link rel="stylesheet" href="{% static 'css/tradexa.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="tradexa-body">
+
+  <!-- ── NAVBAR ── -->
+  <nav class="tradexa-navbar">
+    <div class="navbar-container">
+      
+      <!-- Navbar Brand & Logo -->
+      <a href="/" class="navbar-brand">
+        <img src="{% static 'images/logo.png' %}" alt="Tradexa Logo" class="logo-nav">
+      </a>
+
+      <!-- Navbar Links -->
+      <div class="navbar-links" id="navbarLinks">
+        {% if user.is_authenticated %}
+          <a href="{% url 'dashboard' %}" class="nav-link active">Workspace Dashboard</a>
+          
+          <div class="nav-user-info" style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="user-greeting">Hi, <strong>{{ user.first_name }}</strong>!</span>
+            <span class="badge {% if user.is_staff %}badge-admin{% else %}badge-customer{% endif %}" style="font-size: 0.75rem; padding: 0.25rem 0.625rem; font-weight: 700;">
+              {% if user.is_staff %}ADMIN{% else %}CUSTOMER{% endif %}
+            </span>
+            <a href="{% url 'logout' %}" class="btn-logout-link">Sign Out</a>
+          </div>
+        {% else %}
+          <a href="{% url 'dashboard' %}?tab=login" class="nav-link">Sign In</a>
+          <a href="{% url 'dashboard' %}?tab=register" class="btn-register-link">Get Started</a>
+        {% endif %}
+      </div>
+
+      <!-- Hamburger Icon for Mobile -->
+      <button class="mobile-menu-toggle" id="mobileMenuBtn">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ── FLASH ALERTS ── -->
+  {% if messages %}
+    <div class="alerts-container" id="alertsContainer">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} animate-fade-in" id="alert-{{ forloop.counter }}">
+          <div class="alert-content">
+            <span class="alert-icon">
+              {% if 'success' in message.tags %}✔{% elif 'error' in message.tags %}✖{% else %}ℹ{% endif %}
+            </span>
+            <span class="alert-text">{{ message }}</span>
+          </div>
+          <button class="alert-close-btn" onclick="document.getElementById('alert-{{ forloop.counter }}').remove()">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="tradexa-main">
+    <div class="main-container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="tradexa-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="{% static 'images/logo.png' %}" alt="Tradexa Logo" class="logo-footer">
+        <span class="footer-tagline">Powered by Tradexa Technologies</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 Tradexa Technologies. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ── MODAL DIALOG FOR NON-ADMIN USERS ── -->
+  <div class="modal-overlay" id="adminRequiredModal">
+    <div class="modal-content">
+      <div class="modal-icon-container">⚠️</div>
+      <h2 class="modal-title">Access Denied</h2>
+      <p class="modal-message">YOU'R NOT ADMIN SO YOU CAN'T ACCESS, TO ACCESS CREATE AN ADMIN ACCOUNT</p>
+      <button class="modal-btn-close" id="closeAdminModalBtn">Got it</button>
+    </div>
+  </div>
+
+  <!-- ── SCRIPTS ── -->
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

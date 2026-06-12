@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign In or Register — Tradexa{% endblock %}
+
+{% block content %}
+<div class="auth-page-container">
+  <div class="auth-card unified-auth-card">
+    
+    <!-- Left Panel (Branding) -->
+    <div class="auth-card-left">
+      <div class="left-panel-decor"></div>
+      <div class="left-panel-content">
+        <img src="{% static 'images/logo-white.png' %}" alt="Tradexa Logo" class="logo-login-panel">
+        <h2 class="left-panel-heading">Tradexa Technologies</h2>
+        <p class="left-panel-text">Monolithic Django architecture with domain-partitioned SQLite databases, custom brand styling, and role-based access control.</p>
+      </div>
+    </div>
+
+    <!-- Right Panel (Forms Panel) -->
+    <div class="auth-card-right">
+      
+      <!-- Tab Controls -->
+      <div class="auth-tabs">
+        <button class="auth-tab-btn {% if active_tab == 'login' %}active{% endif %}" id="tabBtnLogin" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab-btn {% if active_tab == 'register' %}active{% endif %}" id="tabBtnRegister" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN FORM PANEL ── -->
+      <div class="auth-form-panel {% if active_tab == 'login' %}active{% endif %}" id="formPanelLogin">
+        <div class="form-header">
+          <h1 class="form-heading">Welcome Back</h1>
+          <p class="form-subheading">Sign in to publish posts and view inventory catalog.</p>
+        </div>
+
+        <form method="post" action="{% url 'dashboard' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="login">
+
+          <!-- Username -->
+          <div class="form-group">
+            <label for="id_login_username" class="form-label">Username</label>
+            <input type="text" name="username" id="id_login_username" class="form-control {% if login_form.username.errors %}is-invalid{% endif %}" placeholder="Enter your username" required autocomplete="username" value="{{ login_form.username.value|default:'' }}">
+            {% if login_form.username.errors %}
+              <span class="invalid-feedback">{{ login_form.username.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="id_login_password" class="form-label">Password</label>
+            <input type="password" name="password" id="id_login_password" class="form-control {% if login_form.password.errors %}is-invalid{% endif %}" placeholder="Enter your password" required autocomplete="current-password">
+            {% if login_form.password.errors %}
+              <span class="invalid-feedback">{{ login_form.password.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn-primary auth-submit-btn">Sign In &rarr;</button>
+        </form>
+      </div>
+
+      <!-- ── REGISTER FORM PANEL ── -->
+      <div class="auth-form-panel {% if active_tab == 'register' %}active{% endif %}" id="formPanelRegister">
+        <div class="form-header">
+          <h1 class="form-heading">Create Account</h1>
+          <p class="form-subheading">Register a new profile to get started.</p>
+        </div>
+
+        <form method="post" action="{% url 'dashboard' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="action" value="register">
+
+          <div class="form-row">
+            <!-- First Name -->
+            <div class="form-group flex-1">
+              <label for="id_first_name" class="form-label">First Name</label>
+              <input type="text" name="first_name" id="id_first_name" class="form-control {% if register_form.first_name.errors %}is-invalid{% endif %}" placeholder="First name" required value="{{ register_form.first_name.value|default:'' }}">
+              {% if register_form.first_name.errors %}
+                <span class="invalid-feedback">{{ register_form.first_name.errors.0 }}</span>
+              {% endif %}
+            </div>
+            <!-- Last Name -->
+            <div class="form-group flex-1">
+              <label for="id_last_name" class="form-label">Last Name</label>
+              <input type="text" name="last_name" id="id_last_name" class="form-control {% if register_form.last_name.errors %}is-invalid{% endif %}" placeholder="Last name" required value="{{ register_form.last_name.value|default:'' }}">
+              {% if register_form.last_name.errors %}
+                <span class="invalid-feedback">{{ register_form.last_name.errors.0 }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="form-group">
+            <label for="id_reg_username" class="form-label">Username</label>
+            <input type="text" name="username" id="id_reg_username" class="form-control {% if register_form.username.errors %}is-invalid{% endif %}" placeholder="Choose username" required value="{{ register_form.username.value|default:'' }}">
+            {% if register_form.username.errors %}
+              <span class="invalid-feedback">{{ register_form.username.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="id_email" class="form-label">Email Address</label>
+            <input type="email" name="email" id="id_email" class="form-control {% if register_form.email.errors %}is-invalid{% endif %}" placeholder="you@example.com" required value="{{ register_form.email.value|default:'' }}">
+            {% if register_form.email.errors %}
+              <span class="invalid-feedback">{{ register_form.email.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <!-- Role Selection -->
+          <div class="form-group">
+            <label class="form-label">Register As</label>
+            <div class="role-selector-container">
+              <label class="role-option">
+                <input type="radio" name="role" value="customer" checked>
+                <span class="role-label-text">CUSTOMER</span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="admin">
+                <span class="role-label-text">ADMIN</span>
+              </label>
+            </div>
+            {% if register_form.role.errors %}
+              <span class="invalid-feedback">{{ register_form.role.errors.0 }}</span>
+            {% endif %}
+          </div>
+
+          <div class="form-row">
+            <!-- Password 1 -->
+            <div class="form-group flex-1">
+              <label for="id_password1" class="form-label">Password</label>
+              <input type="password" name="password1" id="id_password" class="form-control {% if register_form.password1.errors %}is-invalid{% endif %}" placeholder="Min. 8 chars" required>
+              {% if register_form.password1.errors %}
+                <span class="invalid-feedback">{{ register_form.password1.errors.0 }}</span>
+              {% endif %}
+            </div>
+            <!-- Password 2 -->
+            <div class="form-group flex-1">
+              <label for="id_password2" class="form-label">Confirm Password</label>
+              <input type="password" name="password2" id="id_confirm_password" class="form-control {% if register_form.password2.errors %}is-invalid{% endif %}" placeholder="Repeat" required>
+              {% if register_form.password2.errors %}
+                <span class="invalid-feedback">{{ register_form.password2.errors.0 }}</span>
+              {% endif %}
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary auth-submit-btn">Create Account &rarr;</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchAuthTab(tab) {
+    const tabLogin = document.getElementById('tabBtnLogin');
+    const tabRegister = document.getElementById('tabBtnRegister');
+    const formLogin = document.getElementById('formPanelLogin');
+    const formRegister = document.getElementById('formPanelRegister');
+
+    if (tab === 'login') {
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      formLogin.classList.add('active');
+      formRegister.classList.remove('active');
+    } else {
+      tabLogin.classList.remove('active');
+      tabRegister.classList.add('active');
+      formLogin.classList.remove('active');
+      formRegister.classList.add('active');
+    }
+  }
+</script>
+{% endblock %}
