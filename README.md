@@ -1,4 +1,4 @@
-# Tradexa Technologies — Django Multi-Database Architecture
+# Django Multi-Database Architecture
 
 ![Python Version](https://img.shields.io/badge/Python-3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![Django Version](https://img.shields.io/badge/Django-4.2+-092E20?style=flat&logo=django&logoColor=white)
